@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}SwapSpot - Buy Smart. Sell Easy. Swap Freely.{% endblock %}
+{% block content %}
+<section class="hero">
+  <h1>Buy Smart. Sell Easy. Swap Freely.</h1>
+  <p>Find great deals on pre-owned items near you, or sell what you no longer need.</p>
+</section>
+
+<nav class="chips" aria-label="Categories">
+  <a class="chip {% if not active %}on{% endif %}" href="{{ url_for('home', q=q) }}">All</a>
+  {% for c in categories %}
+  <a class="chip {% if active == c %}on{% endif %}" href="{{ url_for('home', category=c, q=q) }}">
+    {{ icon(c, 20) }} {{ c }}
+  </a>
+  {% endfor %}
+</nav>
+
+<h2 class="section-title">
+  {% if q or active %}
+    {{ ads|length }} result{{ '' if ads|length == 1 else 's' }}{% if q %} for "{{ q }}"{% endif %}{% if active %} in {{ active }}{% endif %}
+  {% else %}
+    Latest listings
+  {% endif %}
+</h2>
+
+{% if ads %}
+<div class="grid">
+  {% for ad in ads %}
+  <a class="card" href="{{ url_for('detail', ad_id=ad.id) }}">
+    <div class="thumb">
+      {% if photo(ad) %}
+        <img src="{{ photo(ad) }}" alt="{{ ad.title }}" loading="lazy">
+      {% else %}
+        {{ icon(ad.category, 56) }}
+      {% endif %}
+    </div>
+    <div class="card-body">
+      <div class="price">{{ ad.price|money }}</div>
+      <div class="title">{{ ad.title }}</div>
+      <div class="meta">{{ ad.city }} &middot; {{ ad.category }}</div>
+    </div>
+  </a>
+  {% endfor %}
+</div>
+{% else %}
+<div class="empty">
+  <p>No listings found. Try a different search or category.</p>
+  <a class="btn-sell" href="{{ url_for('post') }}">Post an ad</a>
+</div>
+{% endif %}
+{% endblock %}

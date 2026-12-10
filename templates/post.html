@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Post an ad - SwapSpot{% endblock %}
+{% block content %}
+<a class="back" href="{{ url_for('home') }}">&larr; Back to listings</a>
+<form class="post-form" method="post" action="{{ url_for('post') }}" enctype="multipart/form-data">
+  <h1>Post your ad</h1>
+
+  <label>Title
+    <input type="text" name="title" maxlength="80" placeholder="e.g. Samsung A54 (8/128)" required>
+  </label>
+
+  <div class="row">
+    <label>Price (Rs)
+      <input type="number" name="price" min="0" placeholder="25000" required>
+    </label>
+    <label>City
+      <input type="text" name="city" placeholder="Lahore" required>
+    </label>
+  </div>
+
+  <div class="row">
+    <label>Category
+      <select name="category" required>
+        {% for c in categories %}
+        <option value="{{ c }}">{{ c }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label>Phone number
+      <input type="tel" name="phone" placeholder="0300-1234567" required>
+    </label>
+  </div>
+
+  <label>Photo (JPG, PNG or WebP, up to 5 MB)
+    <input type="file" name="photo" accept="image/png,image/jpeg,image/webp">
+  </label>
+
+  <label>Description
+    <textarea name="description" rows="5" placeholder="Condition, age, what is included..." required></textarea>
+  </label>
+
+  <button class="btn-submit" type="submit">Publish ad</button>
+</form>
+{% endblock %}
